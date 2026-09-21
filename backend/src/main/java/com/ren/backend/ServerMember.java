@@ -23,12 +23,20 @@ public class ServerMember {
     private UUID id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "server_id", nullable = false)
+    @JoinColumn(
+            name = "server_id",
+            nullable = false,
+            foreignKey = @ForeignKey(name = "fk_server_members_server")
+    )
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Server server;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "user_id", nullable = false)
+    @JoinColumn(
+            name = "user_id",
+            nullable = false,
+            foreignKey = @ForeignKey(name = "fk_server_members_user")
+    )
     @OnDelete(action = OnDeleteAction.CASCADE)
     private User user;
 

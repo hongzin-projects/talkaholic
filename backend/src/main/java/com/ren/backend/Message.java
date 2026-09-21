@@ -18,12 +18,19 @@ public class Message {
     private String content;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "channel_id", nullable = false)
+    @JoinColumn(
+            name = "channel_id",
+            nullable = false,
+            foreignKey = @ForeignKey(name = "fk_messages_channel")
+    )
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Channel channel;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "author_id")
+    @JoinColumn(
+            name = "author_id",
+            foreignKey = @ForeignKey(name = "fk_messages_author")
+    )
     @OnDelete(action = OnDeleteAction.SET_NULL)
     private User author;
 

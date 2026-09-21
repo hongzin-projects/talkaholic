@@ -23,7 +23,11 @@ public class Server {
     private String iconUrl;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "owner_id", nullable = false)
+    @JoinColumn(
+            name = "owner_id",
+            nullable = false,
+            foreignKey = @ForeignKey(name = "fk_servers_owner")
+    )
     private User owner;
 
     @CreationTimestamp

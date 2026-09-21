@@ -1,3 +1,14 @@
 spring:
   application:
     name: backend
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  datasource:
+    url: jdbc:postgresql://localhost:55432/talkaholic
+    username: postgres
+    password: 2004

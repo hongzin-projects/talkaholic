@@ -19,10 +19,14 @@ public class Channel {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
-    private ChannelType type;
+    private ChannelType type = ChannelType.TEXT;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "server_id", nullable = false)
+    @JoinColumn(
+            name = "server_id",
+            nullable = false,
+            foreignKey = @ForeignKey(name = "fk_channels_server")
+    )
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Server server;
 
