@@ -1,0 +1,2 @@
+ALTER TABLE users
+ADD COLUMN provider_id TEXT UNIQUE NOT NULL;

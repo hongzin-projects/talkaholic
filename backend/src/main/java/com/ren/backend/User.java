@@ -19,6 +19,9 @@ public class User {
     @UuidGenerator(style = UuidGenerator.Style.TIME)
     private UUID id;
 
+    @Column(name = "provider_id", nullable = false, unique = true, updatable = false, columnDefinition = "TEXT")
+    private String providerId;
+
     @Column(nullable = false, unique = true, length = 32)
     private String username;
 
@@ -35,4 +38,35 @@ public class User {
     @UpdateTimestamp
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
+
+    public User(String providerId, String username, String email, String avatarUrl) {
+        this.providerId = providerId;
+        this.username = username;
+        this.email = email;
+        this.avatarUrl = avatarUrl;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getAvatarUrl() {
+        return avatarUrl;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
 }
