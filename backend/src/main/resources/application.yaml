@@ -13,3 +13,12 @@ spring:
     url: jdbc:postgresql://localhost:55432/talkaholic
     username: postgres
     password: 2004
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+  config:
+    import: optional:file:.env[.properties]
