@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: http://localhost:8080/api/test/protected
+  url: "{{baseURL}}/api/test/protected"
   auth: inherit
 
 settings:
