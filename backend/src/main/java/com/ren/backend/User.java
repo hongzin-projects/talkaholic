@@ -39,6 +39,8 @@ public class User {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
+    private User() {}
+
     public User(String providerId, String username, String email, String avatarUrl) {
         this.providerId = providerId;
         this.username = username;
