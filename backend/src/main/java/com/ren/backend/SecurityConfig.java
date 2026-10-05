@@ -49,11 +49,11 @@ public class SecurityConfig {
                         .userInfoEndpoint((userInfo) -> userInfo
                                 .oidcUserService(customOidcUserService)
                         )
-                        .defaultSuccessUrl("http://localhost:5173", true)
+                        .defaultSuccessUrl("http://localhost:5173/chat", true)
                 )
                 .logout(logout -> logout
                         .logoutUrl("/api/auth/logout")
-                        .deleteCookies("TALKAHOLIC_SESSION", "XSRF-TOKEN")
+                        .deleteCookies("TALKAHOLIC_SESSION")
                         .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT))
                 )
                 .csrf(CsrfConfigurer::spa)

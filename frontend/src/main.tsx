@@ -4,7 +4,12 @@ import './index.css'
 import { routeTree } from './routeTree.gen'
 import { createRouter, RouterProvider } from '@tanstack/react-router'
 
-const router = createRouter({ routeTree })
+export const router = createRouter({ 
+  routeTree, 
+  context: {
+    user: undefined
+  } 
+})
 
 declare module '@tanstack/react-router' {
   interface Register {
