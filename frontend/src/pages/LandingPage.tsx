@@ -9,10 +9,12 @@ export function LandingPage() {
   return (
     <div className="min-h-screen">
       <Navbar />
-      <Hero />
-      <StatsBar />
-      <Features />
-      <Testimonials />
+      <main>
+        <Hero />
+        <StatsBar />
+        <Features />
+        <Testimonials />
+      </main>
       <Footer />
     </div>
   )
