@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as ComingSoonRouteImport } from './routes/coming-soon'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as TestRouteImport } from './routes/test'
 import { Route as AuthenticatedChatRouteImport } from './routes/_authenticated/chat'
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComingSoonRoute = ComingSoonRouteImport.update({
+  id: '/coming-soon',
+  path: '/coming-soon',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -42,12 +48,14 @@ const AuthenticatedChatRoute = AuthenticatedChatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/coming-soon': typeof ComingSoonRoute
   '/login': typeof LoginRoute
   '/test': typeof TestRoute
   '/chat': typeof AuthenticatedChatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/coming-soon': typeof ComingSoonRoute
   '/login': typeof LoginRoute
   '/test': typeof TestRoute
   '/chat': typeof AuthenticatedChatRoute
@@ -56,19 +64,21 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/coming-soon': typeof ComingSoonRoute
   '/login': typeof LoginRoute
   '/test': typeof TestRoute
   '/_authenticated/chat': typeof AuthenticatedChatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/test' | '/chat'
+  fullPaths: '/' | '/coming-soon' | '/login' | '/test' | '/chat'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/test' | '/chat'
+  to: '/' | '/coming-soon' | '/login' | '/test' | '/chat'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/coming-soon'
     | '/login'
     | '/test'
     | '/_authenticated/chat'
@@ -77,6 +87,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  ComingSoonRoute: typeof ComingSoonRoute
   LoginRoute: typeof LoginRoute
   TestRoute: typeof TestRoute
 }
@@ -95,6 +106,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/coming-soon': {
+      id: '/coming-soon'
+      path: '/coming-soon'
+      fullPath: '/coming-soon'
+      preLoaderRoute: typeof ComingSoonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -135,6 +153,7 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  ComingSoonRoute: ComingSoonRoute,
   LoginRoute: LoginRoute,
   TestRoute: TestRoute,
 }

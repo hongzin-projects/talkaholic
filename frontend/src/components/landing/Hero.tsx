@@ -29,12 +29,13 @@ export function Hero() {
             Start chatting — it's free
             <ArrowRight className="size-4" />
           </Link>
-          <a
-            href="#features"
+          <Link
+            to="."
+            hash="features"
             className={buttonVariants({ variant: "outline", size: "lg" })}
           >
             See how it works
-          </a>
+          </Link>
         </div>
       </div>
     </section>

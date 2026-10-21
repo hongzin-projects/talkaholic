@@ -11,8 +11,8 @@ import {
 } from "@/components/ui/sheet"
 
 const navLinks = [
-  { label: "Features", href: "#features" },
-  { label: "Testimonials", href: "#testimonials" },
+  { label: "Features", hash: "features" },
+  { label: "Testimonials", hash: "testimonials" },
 ]
 
 export function Navbar() {
@@ -32,13 +32,14 @@ export function Navbar() {
           {/* Desktop nav */}
           <nav className="hidden items-center gap-6 sm:flex">
             {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
+              <Link
+                key={link.label}
+                to="."
+                hash={link.hash}
                 className="text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
             <Link to="/login" search={{ redirect: "/chat" }} className={buttonVariants({ size: "sm" })}>
               Get Started
@@ -60,13 +61,14 @@ export function Navbar() {
 
           <nav className="flex flex-col gap-2 px-4 py-4">
             {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
+              <Link
+                key={link.label}
+                to="."
+                hash={link.hash}
                 className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 

@@ -2,9 +2,9 @@ import { Link } from "@tanstack/react-router"
 import { ExternalLink, MessageCircle } from "lucide-react"
 
 const footerLinks = [
-  { label: "About", href: "#" },
-  { label: "Privacy", href: "#" },
-  { label: "Terms", href: "#" },
+  { label: "About" },
+  { label: "Privacy" },
+  { label: "Terms" },
 ] 
 
 export function Footer() {
@@ -29,21 +29,21 @@ export function Footer() {
           {/* Links & social */}
           <div className="flex items-center gap-6">
             {footerLinks.map((link) =>
-              <a
+              <Link
                 key={link.label}
-                href={link.href}
+                to="/coming-soon"
                 className="text-xs text-muted-foreground transition-colors hover:text-foreground"
               >
                 {link.label}
-              </a>
+              </Link>
             )}
-            <a
-              href="#"
+            <Link
+              to="/coming-soon"
               className="text-muted-foreground transition-colors hover:text-foreground"
               aria-label="Source code"
             >
               <ExternalLink className="size-4" />
-            </a>
+            </Link>
           </div>
         </div>
 
