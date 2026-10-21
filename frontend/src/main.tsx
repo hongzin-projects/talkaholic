@@ -8,7 +8,8 @@ export const router = createRouter({
   routeTree, 
   context: {
     user: undefined
-  } 
+  },
+  defaultViewTransition: true
 })
 
 declare module '@tanstack/react-router' {
