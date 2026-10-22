@@ -25,7 +25,7 @@ export function Hero() {
 
         {/* CTA buttons */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Link to="/login" search={{ redirect: "/chat" }} className={buttonVariants({ size: "lg", className: "gap-1.5" })}>
+          <Link to="/login" className={buttonVariants({ size: "lg", className: "gap-1.5" })}>
             Start chatting — it's free
             <ArrowRight className="size-4" />
           </Link>

@@ -41,7 +41,7 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Link to="/login" search={{ redirect: "/chat" }} className={buttonVariants({ size: "sm" })}>
+            <Link to="/login" className={buttonVariants({ size: "sm" })}>
               Get Started
             </Link>
           </nav>

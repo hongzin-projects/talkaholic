@@ -9,7 +9,8 @@ export const router = createRouter({
   context: {
     user: undefined
   },
-  defaultViewTransition: true
+  defaultViewTransition: true,
+  defaultPreload: 'intent',
 })
 
 declare module '@tanstack/react-router' {
