@@ -19,14 +19,16 @@ public class UserService {
     }
 
     @Transactional
-    public void syncUser(String providerId, String email, String username, String avatarUrl) {
+    public void syncUser(String providerId, String displayName, String email, String avatarUrl) {
         userRepository.findByProviderId(providerId).ifPresentOrElse(
                 existingUser -> {
+                    existingUser.setDisplayName(displayName);
                     existingUser.setEmail(email);
+                    existingUser.setAvatarUrl(avatarUrl);
                     userRepository.save(existingUser);
                 },
                 () -> {
-                    User newUser = new User(providerId, email, username, avatarUrl);
+                    User newUser = new User(providerId, displayName, email, avatarUrl);
                     userRepository.save(newUser);
                 }
         );

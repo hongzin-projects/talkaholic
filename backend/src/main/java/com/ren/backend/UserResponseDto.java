@@ -5,7 +5,7 @@ import java.util.UUID;
 
 public record UserResponseDto(
         UUID id,
-        String username,
+        String displayName,
         String email,
         String avatarUrl,
         Instant createdAt
@@ -13,7 +13,7 @@ public record UserResponseDto(
     public static UserResponseDto fromEntity(User user) {
         return new UserResponseDto(
                 user.getId(),
-                user.getUsername(),
+                user.getDisplayName(),
                 user.getEmail(),
                 user.getAvatarUrl(),
                 user.getCreatedAt()

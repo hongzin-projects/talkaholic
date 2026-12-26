@@ -22,8 +22,8 @@ public class User {
     @Column(name = "provider_id", nullable = false, unique = true, updatable = false, columnDefinition = "TEXT")
     private String providerId;
 
-    @Column(nullable = false, unique = true, length = 32)
-    private String username;
+    @Column(name = "display_name", nullable = false, length = 100)
+    private String displayName;
 
     @Column(nullable = false, unique = true, length = 254)
     private String email;
@@ -42,9 +42,9 @@ public class User {
     protected User() {
     }
 
-    public User(String providerId, String username, String email, String avatarUrl) {
+    public User(String providerId, String displayName, String email, String avatarUrl) {
         this.providerId = providerId;
-        this.username = username;
+        this.displayName = displayName;
         this.email = email;
         this.avatarUrl = avatarUrl;
     }
@@ -53,8 +53,8 @@ public class User {
         return id;
     }
 
-    public String getUsername() {
-        return username;
+    public String getDisplayName() {
+        return displayName;
     }
 
     public String getEmail() {
@@ -69,7 +69,15 @@ public class User {
         return createdAt;
     }
 
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
+    }
+
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public void setAvatarUrl(String avatarUrl) {
+        this.avatarUrl = avatarUrl;
     }
 }
