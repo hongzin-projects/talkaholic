@@ -90,7 +90,7 @@ No frontend test runner is configured.
 - DTOs: Java `record`s with static `fromEntity(...)` mappers (for example `UserResponseDto`).
 - Errors: return RFC 9457 `ProblemDetail` responses. Domain errors extend `ErrorResponseException` (see `ResourceNotFoundException`); security handlers write `application/problem+json`.
 - Schema changes: add a new Flyway migration at `backend/src/main/resources/db/migration/V<n>__<description>.sql`. Hibernate uses `ddl-auto: validate`, so entities and migrations must stay in sync.
-- Security: session cookie `TALKAHOLIC_SESSION`, CSRF SPA handling, CORS restricted to `http://localhost:5173`, and Google OAuth2 login. Explicit `permitAll`: `/api/test/public`, `/api/auth/logout`, `/error`. Other `/api/**` endpoints require authentication; OAuth2 login endpoints (`/oauth2/authorization/**`, `/login/oauth2/code/**`) are handled by `oauth2Login`.
+- Security: session cookie `TALKAHOLIC_SESSION`, CSRF SPA handling, CORS restricted to `http://localhost:5173`, and Google OAuth2 login. Explicit `permitAll`: `/api/auth/logout`, `/error`. Other `/api/**` endpoints require authentication; OAuth2 login endpoints (`/oauth2/authorization/**`, `/login/oauth2/code/**`) are handled by `oauth2Login`.
 - Manual API checks use the Bruno collection in `backend/bruno/` (local environment sets `baseURL` to `http://localhost:8080` and keeps `sessionId` as a secret).
 
 ## Frontend conventions

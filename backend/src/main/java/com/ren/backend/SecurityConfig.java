@@ -34,7 +34,7 @@ public class SecurityConfig {
         SecurityFilterChain securityFilterChain(HttpSecurity http) {
                 http
                                 .authorizeHttpRequests(auth -> auth
-                                                .requestMatchers("/api/test/public", "/api/auth/logout", "/error")
+                                                .requestMatchers("/api/auth/logout", "/error")
                                                 .permitAll()
                                                 .anyRequest().authenticated())
                                 .exceptionHandling(exceptions -> exceptions
