@@ -1,6 +1,5 @@
 package com.ren.backend;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserRequest;
 import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserService;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
@@ -12,7 +11,6 @@ public class CustomOidcUserService extends OidcUserService {
 
     private final UserService userService;
 
-    @Autowired
     public CustomOidcUserService(UserService userService) {
         this.userService = userService;
     }

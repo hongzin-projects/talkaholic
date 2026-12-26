@@ -84,7 +84,7 @@ No frontend test runner is configured.
 ## Backend conventions
 
 - Keep classes in the existing base package `com.ren.backend`; the project currently uses a flat package layout instead of domain subpackages.
-- Use constructor injection (`@Autowired` on constructors) with `final` fields.
+- Use constructor injection with `final` fields (omit `@Autowired` for a single constructor).
 - Services: annotate the class with `@Transactional(readOnly = true)` and override write methods with `@Transactional`.
 - Entities: UUID v7 primary keys via `@UuidGenerator(style = UuidGenerator.Style.TIME)`, `Instant` timestamps with `@CreationTimestamp` / `@UpdateTimestamp`, explicit snake_case `@Table`/`@Column` names, `FetchType.LAZY` associations, and a `protected` no-arg constructor for JPA (see `User`).
 - DTOs: Java `record`s with static `fromEntity(...)` mappers (for example `UserResponseDto`).
