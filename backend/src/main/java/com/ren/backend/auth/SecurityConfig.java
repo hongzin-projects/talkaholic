@@ -1,4 +1,4 @@
-package com.ren.backend;
+package com.ren.backend.auth;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

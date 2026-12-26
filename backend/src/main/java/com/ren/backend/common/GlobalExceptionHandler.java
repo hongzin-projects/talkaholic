@@ -1,4 +1,4 @@
-package com.ren.backend;
+package com.ren.backend.common;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;

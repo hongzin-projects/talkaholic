@@ -14,7 +14,7 @@ Talkaholic is a chat application with:
 
 ```text
 backend/
-  src/main/java/com/ren/backend/    # Controllers, services, entities (flat package)
+  src/main/java/com/ren/backend/    # BackendApplication + feature packages (auth, user, server, channel, message, common)
   src/main/resources/application.yaml
   src/main/resources/db/migration/  # Flyway migrations
   src/test/java/com/ren/backend/    # JUnit tests
@@ -83,7 +83,7 @@ No frontend test runner is configured.
 
 ## Backend conventions
 
-- Keep classes in the existing base package `com.ren.backend`; the project currently uses a flat package layout instead of domain subpackages.
+- Organize code into feature packages under `com.ren.backend` (`auth`, `user`, `server`, `channel`, `message`) and put cross-cutting classes in `common`. Keep `BackendApplication` in the root package so component scanning covers subpackages.
 - Use constructor injection with `final` fields (omit `@Autowired` for a single constructor).
 - Services: annotate the class with `@Transactional(readOnly = true)` and override write methods with `@Transactional`.
 - Entities: UUID v7 primary keys via `@UuidGenerator(style = UuidGenerator.Style.TIME)`, `Instant` timestamps with `@CreationTimestamp` / `@UpdateTimestamp`, explicit snake_case `@Table`/`@Column` names, `FetchType.LAZY` associations, and a `protected` no-arg constructor for JPA (see `User`).

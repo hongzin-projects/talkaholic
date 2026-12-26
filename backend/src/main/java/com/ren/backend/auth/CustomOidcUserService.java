@@ -1,5 +1,6 @@
-package com.ren.backend;
+package com.ren.backend.auth;
 
+import com.ren.backend.user.UserService;
 import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserRequest;
 import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserService;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;

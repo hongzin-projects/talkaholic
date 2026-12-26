@@ -1,5 +1,8 @@
-package com.ren.backend;
+package com.ren.backend.auth;
 
+import com.ren.backend.user.User;
+import com.ren.backend.user.UserResponseDto;
+import com.ren.backend.user.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;

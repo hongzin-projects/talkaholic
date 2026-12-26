@@ -1,4 +1,4 @@
-package com.ren.backend;
+package com.ren.backend.user;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

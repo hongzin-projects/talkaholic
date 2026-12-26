@@ -1,5 +1,6 @@
-package com.ren.backend;
+package com.ren.backend.user;
 
+import com.ren.backend.common.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

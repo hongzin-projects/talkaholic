@@ -1,16 +1,15 @@
-package com.ren.backend;
+package com.ren.backend.channel;
 
+import com.ren.backend.server.Server;
 import jakarta.persistence.*;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
-import org.hibernate.annotations.UuidGenerator;
+import org.hibernate.annotations.*;
 
 import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Table(name = "servers")
-public class Server {
+@Table(name = "channels")
+public class Channel {
 
     @Id
     @UuidGenerator(style = UuidGenerator.Style.TIME)
@@ -19,16 +18,18 @@ public class Server {
     @Column(nullable = false, length = 100)
     private String name;
 
-    @Column(name = "icon_url", columnDefinition = "TEXT")
-    private String iconUrl;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private ChannelType type = ChannelType.TEXT;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(
-            name = "owner_id",
+            name = "server_id",
             nullable = false,
-            foreignKey = @ForeignKey(name = "fk_servers_owner")
+            foreignKey = @ForeignKey(name = "fk_channels_server")
     )
-    private User owner;
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    private Server server;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
@@ -37,4 +38,8 @@ public class Server {
     @UpdateTimestamp
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
+
+    public enum ChannelType {
+        TEXT, VOICE
+    }
 }

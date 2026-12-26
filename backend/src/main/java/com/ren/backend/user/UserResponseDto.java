@@ -1,4 +1,4 @@
-package com.ren.backend;
+package com.ren.backend.user;
 
 import java.time.Instant;
 import java.util.UUID;
