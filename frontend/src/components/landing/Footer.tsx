@@ -1,18 +1,13 @@
 import { Link } from "@tanstack/react-router"
 import { ExternalLink, MessageCircle } from "lucide-react"
 
-const footerLinks = [
-  { label: "About" },
-  { label: "Privacy" },
-  { label: "Terms" },
-] 
+const footerLinks = ["About", "Privacy", "Terms"]
 
 export function Footer() {
   return (
     <footer className="border-t border-border/40 bg-muted/20">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
-          {/* Logo & tagline */}
           <div className="flex flex-col items-center gap-1 sm:items-start">
             <Link
               to="/"
@@ -22,21 +17,20 @@ export function Footer() {
               Talkaholic
             </Link>
             <p className="text-xs text-muted-foreground">
-              Real-time chat. Always free. Open source.
+              Real-time chat. Simple by design.
             </p>
           </div>
 
-          {/* Links & social */}
           <div className="flex items-center gap-6">
-            {footerLinks.map((link) =>
+            {footerLinks.map((label) => (
               <Link
-                key={link.label}
+                key={label}
                 to="/coming-soon"
                 className="text-xs text-muted-foreground transition-colors hover:text-foreground"
               >
-                {link.label}
+                {label}
               </Link>
-            )}
+            ))}
             <Link
               to="/coming-soon"
               className="text-muted-foreground transition-colors hover:text-foreground"

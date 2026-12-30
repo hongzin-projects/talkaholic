@@ -1,5 +1,7 @@
-package com.ren.backend;
+package com.ren.backend.message;
 
+import com.ren.backend.channel.Channel;
+import com.ren.backend.user.User;
 import jakarta.persistence.*;
 import org.hibernate.annotations.*;
 

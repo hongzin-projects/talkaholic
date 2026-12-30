@@ -1,9 +1,10 @@
-import { Features } from "@/components/landing/Features";
-import { Footer } from "@/components/landing/Footer";
-import { Hero } from "@/components/landing/Hero";
-import { Navbar } from "@/components/landing/Navbar";
-import { StatsBar } from "@/components/landing/StatsBar";
-import { Testimonials } from "@/components/landing/Testimonials";
+import { CtaSection } from "@/components/landing/CtaSection"
+import { Faq } from "@/components/landing/Faq"
+import { Features } from "@/components/landing/Features"
+import { Footer } from "@/components/landing/Footer"
+import { Hero } from "@/components/landing/Hero"
+import { HowItWorks } from "@/components/landing/HowItWorks"
+import { Navbar } from "@/components/landing/Navbar"
 
 export function LandingPage() {
   return (
@@ -11,9 +12,10 @@ export function LandingPage() {
       <Navbar />
       <main>
         <Hero />
-        <StatsBar />
         <Features />
-        <Testimonials />
+        <HowItWorks />
+        <Faq />
+        <CtaSection />
       </main>
       <Footer />
     </div>

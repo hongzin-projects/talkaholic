@@ -1,73 +1,79 @@
 import {
-  MessageCircle,
-  LogIn,
-  Monitor,
-  Lock,
-  Send,
   Globe,
+  Hash,
+  LogIn,
+  MessagesSquare,
+  Shield,
+  Users,
 } from "lucide-react"
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 
 const features = [
   {
-    icon: Send,
-    title: "Real-time messaging",
+    icon: Users,
+    title: "Servers for every group",
     description:
-      "Powered by WebSockets with sub-100ms latency. Messages appear instantly — no polling, no delays.",
+      "Create a space for your team, friends, or community and keep every conversation in one place.",
+  },
+  {
+    icon: Hash,
+    title: "Channels that stay focused",
+    description:
+      "Split discussion into text or voice channels so each topic has a home and nothing gets lost.",
   },
   {
     icon: LogIn,
-    title: "One-click sign-in",
+    title: "One-click Google sign-in",
     description:
-      "Sign in with your Google account. No passwords to remember, no forms to fill out.",
+      "Sign in with your Google account. No passwords to remember and no sign-up forms.",
   },
   {
-    icon: Monitor,
-    title: "Works everywhere",
+    icon: Shield,
+    title: "Roles and members",
     description:
-      "Fully responsive design that works on desktop, tablet, and mobile. Chat on the go.",
+      "Owners, moderators, and members keep your server organized, with optional nicknames per server.",
   },
   {
-    icon: Lock,
-    title: "Privacy first",
+    icon: MessagesSquare,
+    title: "Conversations that stay put",
     description:
-      "Open-source and self-hostable. Your data stays under your control, end-to-end encrypted.",
+      "Messages live inside their channel, so you can pick up right where you left off.",
   },
   {
     icon: Globe,
-    title: "Always free",
+    title: "Open and self-hostable",
     description:
-      "No hidden tiers, no credit card required. Talkaholic is and always will be free to use.",
-  },
-  {
-    icon: MessageCircle,
-    title: "Unlimited conversations",
-    description:
-      "Create as many channels and direct messages as you want. No limits on messages or history.",
+      "Run Talkaholic yourself and keep your conversations under your own control.",
   },
 ]
 
 export function Features() {
   return (
-    <section id="features" className="scroll-mt-20">
+    <section
+      id="features"
+      className="scroll-mt-20 border-y border-border/40 bg-muted/20"
+    >
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        {/* Section header */}
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Everything you need to stay in sync
+            Everything you need to talk
           </h2>
           <p className="mt-3 text-muted-foreground">
-            Built for speed, designed for simplicity — Talkaholic gives you
-            real-time conversations without the overhead.
+            Simple building blocks for real-time conversations — without the
+            clutter.
           </p>
         </div>
 
-        {/* Features grid */}
-        <div className="mt-12 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (
             <Card
               key={feature.title}
-              className="transition-colors hover:ring-foreground/30"
+              className="transition-colors hover:ring-foreground/20"
             >
               <CardHeader>
                 <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">

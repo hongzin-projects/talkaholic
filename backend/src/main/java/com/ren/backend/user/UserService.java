@@ -1,6 +1,6 @@
-package com.ren.backend;
+package com.ren.backend.user;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import com.ren.backend.common.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -10,7 +10,6 @@ public class UserService {
 
     private final UserRepository userRepository;
 
-    @Autowired
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
@@ -21,14 +20,16 @@ public class UserService {
     }
 
     @Transactional
-    public void syncUser(String providerId, String email, String username, String avatarUrl) {
+    public void syncUser(String providerId, String displayName, String email, String avatarUrl) {
         userRepository.findByProviderId(providerId).ifPresentOrElse(
                 existingUser -> {
+                    existingUser.setDisplayName(displayName);
                     existingUser.setEmail(email);
+                    existingUser.setAvatarUrl(avatarUrl);
                     userRepository.save(existingUser);
                 },
                 () -> {
-                    User newUser = new User(providerId, email, username, avatarUrl);
+                    User newUser = new User(providerId, displayName, email, avatarUrl);
                     userRepository.save(newUser);
                 }
         );

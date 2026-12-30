@@ -14,7 +14,7 @@ Talkaholic is a chat application with:
 
 ```text
 backend/
-  src/main/java/com/ren/backend/    # Controllers, services, entities (flat package)
+  src/main/java/com/ren/backend/    # BackendApplication + feature packages (auth, user, server, channel, message, common)
   src/main/resources/application.yaml
   src/main/resources/db/migration/  # Flyway migrations
   src/test/java/com/ren/backend/    # JUnit tests
@@ -83,14 +83,14 @@ No frontend test runner is configured.
 
 ## Backend conventions
 
-- Keep classes in the existing base package `com.ren.backend`; the project currently uses a flat package layout instead of domain subpackages.
-- Use constructor injection (`@Autowired` on constructors) with `final` fields.
+- Organize code into feature packages under `com.ren.backend` (`auth`, `user`, `server`, `channel`, `message`) and put cross-cutting classes in `common`. Keep `BackendApplication` in the root package so component scanning covers subpackages.
+- Use constructor injection with `final` fields (omit `@Autowired` for a single constructor).
 - Services: annotate the class with `@Transactional(readOnly = true)` and override write methods with `@Transactional`.
 - Entities: UUID v7 primary keys via `@UuidGenerator(style = UuidGenerator.Style.TIME)`, `Instant` timestamps with `@CreationTimestamp` / `@UpdateTimestamp`, explicit snake_case `@Table`/`@Column` names, `FetchType.LAZY` associations, and a `protected` no-arg constructor for JPA (see `User`).
 - DTOs: Java `record`s with static `fromEntity(...)` mappers (for example `UserResponseDto`).
 - Errors: return RFC 9457 `ProblemDetail` responses. Domain errors extend `ErrorResponseException` (see `ResourceNotFoundException`); security handlers write `application/problem+json`.
 - Schema changes: add a new Flyway migration at `backend/src/main/resources/db/migration/V<n>__<description>.sql`. Hibernate uses `ddl-auto: validate`, so entities and migrations must stay in sync.
-- Security: session cookie `TALKAHOLIC_SESSION`, CSRF SPA handling, CORS restricted to `http://localhost:5173`, and Google OAuth2 login. Explicit `permitAll`: `/api/test/public`, `/api/auth/logout`, `/error`. Other `/api/**` endpoints require authentication; OAuth2 login endpoints (`/oauth2/authorization/**`, `/login/oauth2/code/**`) are handled by `oauth2Login`.
+- Security: session cookie `TALKAHOLIC_SESSION`, CSRF SPA handling, CORS restricted to `http://localhost:5173`, and Google OAuth2 login. Explicit `permitAll`: `/api/auth/logout`, `/error`. Other `/api/**` endpoints require authentication; OAuth2 login endpoints (`/oauth2/authorization/**`, `/login/oauth2/code/**`) are handled by `oauth2Login`.
 - Manual API checks use the Bruno collection in `backend/bruno/` (local environment sets `baseURL` to `http://localhost:8080` and keeps `sessionId` as a secret).
 
 ## Frontend conventions
@@ -109,7 +109,7 @@ Paths in this section and in Frontend UI conventions are relative to `frontend/`
 ## Frontend UI conventions
 
 - Rely on shadcn/ui components as much as possible instead of creating similar custom components.
-- Reuse installed components from `src/components/ui/` (`Badge`, `Button`, `Card`, `Sheet`) and `lucide-react` icons before adding new dependencies.
+- Prefer installed shadcn/ui components from `src/components/ui/` and `lucide-react` icons where they fit, but add new dependencies when needed.
 - Add missing shadcn/ui components with `pnpm dlx shadcn@latest add <component>` (run from `frontend/`).
 - Always use shadcn/ui components as-is; never modify files in `src/components/ui/`.
 - Prefer the default shadcn/ui design tokens via token-based utility classes (for example `bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-primary`, `text-destructive`) for colors and radii; fall back to other Tailwind CSS utilities (including color utilities) when necessary for specific effects or styling.

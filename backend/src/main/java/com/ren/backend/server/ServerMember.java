@@ -1,5 +1,6 @@
-package com.ren.backend;
+package com.ren.backend.server;
 
+import com.ren.backend.user.User;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.OnDelete;

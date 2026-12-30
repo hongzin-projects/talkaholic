@@ -1,54 +1,57 @@
 import { Link } from "@tanstack/react-router"
-import { MessageCircle, LogIn } from "lucide-react"
+import { ArrowLeft, LogIn, MessageCircle } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
-import { getLoginUrl } from "@/lib/auth"
 import {
   Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
-  CardDescription,
-  CardContent,
-  CardFooter,
 } from "@/components/ui/card"
+import { getLoginUrl } from "@/lib/auth"
 
 export function LoginPage({ redirect }: { redirect: string }) {
   const loginUrl = getLoginUrl(redirect)
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
+    <main className="relative isolate flex min-h-svh items-center justify-center overflow-hidden px-4 py-10">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        <div className="absolute -top-32 left-1/2 h-72 w-160 -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
+      </div>
+
       <Card className="w-full max-w-sm">
-        {/* Header Section */}
-        <CardHeader className="flex flex-col items-center gap-6 p-4">
-          <MessageCircle className="size-12 text-primary" />
-          <CardTitle className="text-xl">Talkaholic</CardTitle>
-          <CardDescription>Sign in to start chatting</CardDescription>
+        <CardHeader className="justify-items-center gap-2 text-center">
+          <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <MessageCircle className="size-6" />
+          </div>
+          <CardTitle className="text-xl">Welcome back</CardTitle>
+          <CardDescription>Sign in to continue to Talkaholic</CardDescription>
         </CardHeader>
 
-        {/* Content Section */}
-        <CardContent className="space-y-4">
-          <hr className="border-border/40" />
+        <CardContent>
           <a
             href={loginUrl}
-            className={buttonVariants({
-              size: "lg",
-              className: "w-full gap-2",
-            })}
+            className={buttonVariants({ size: "lg", className: "w-full gap-2" })}
           >
             <LogIn className="size-4" />
-            Sign in with Google
+            Continue with Google
           </a>
         </CardContent>
 
-        {/* Footer Section */}
         <CardFooter className="justify-center">
           <Link
             to="/"
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
           >
+            <ArrowLeft className="size-3.5" />
             Back to home
           </Link>
         </CardFooter>
       </Card>
-    </div>
+    </main>
   )
 }
