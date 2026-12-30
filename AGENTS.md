@@ -109,7 +109,7 @@ Paths in this section and in Frontend UI conventions are relative to `frontend/`
 ## Frontend UI conventions
 
 - Rely on shadcn/ui components as much as possible instead of creating similar custom components.
-- Reuse installed components from `src/components/ui/` (`Badge`, `Button`, `Card`, `Sheet`) and `lucide-react` icons before adding new dependencies.
+- Prefer installed shadcn/ui components from `src/components/ui/` and `lucide-react` icons where they fit, but add new dependencies when needed.
 - Add missing shadcn/ui components with `pnpm dlx shadcn@latest add <component>` (run from `frontend/`).
 - Always use shadcn/ui components as-is; never modify files in `src/components/ui/`.
 - Prefer the default shadcn/ui design tokens via token-based utility classes (for example `bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-primary`, `text-destructive`) for colors and radii; fall back to other Tailwind CSS utilities (including color utilities) when necessary for specific effects or styling.
